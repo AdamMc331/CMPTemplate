@@ -8,10 +8,18 @@ plugins {
 
 kotlin {
     androidTarget {
+        compileSdk {
+            version = release(libs.versions.compileSdkMajor.get().toInt()) {
+                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+            }
+        }
+
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
+
+        namespace = "REPLACEME"
     }
 
     listOf(
@@ -29,22 +37,4 @@ kotlin {
             implementation(kotlin("test"))
         }
     }
-}
-
-android {
-    compileSdk = libs.versions.compileSdk.get().toInt()
-
-    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-    sourceSets["main"].resources.srcDirs("src/commonMain/resources")
-
-    defaultConfig {
-        minSdk = libs.versions.minSdk.get().toInt()
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    namespace = "REPLACEME"
 }
