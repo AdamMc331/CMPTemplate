@@ -28,7 +28,7 @@ jobs:
         with:
           project: iosApp/templateIOS.xcodeproj
           scheme: templateIOS
-          destination: name=iPhone 17
+          destination: name=iPhone
           sdk: iphoneos
           configuration: Debug
           action: build
