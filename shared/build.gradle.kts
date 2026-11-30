@@ -20,7 +20,11 @@ dependencies {
 
 kotlin {
     androidLibrary {
-        compileSdk = libs.versions.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.compileSdkMajor.get().toInt()) {
+                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.minSdk.get().toInt()
 
         namespace = "template.shared"
